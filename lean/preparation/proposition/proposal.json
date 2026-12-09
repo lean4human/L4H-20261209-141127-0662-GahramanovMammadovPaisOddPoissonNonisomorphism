@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The quotient is the full presented real algebra, so all real characters are included.",
+      "id": "real-coordinate-quotient",
+      "lean_fragment": "abbrev PaisPolynomial := MvPolynomial (Fin 4) ℝ\n\nnoncomputable def paisRelation (n m : ℕ) : PaisPolynomial :=\n  MvPolynomial.X 2 ^ 2 + MvPolynomial.X 3 ^ 2 -\n    MvPolynomial.X 0 ^ n * MvPolynomial.X 1 ^ m\n\nnoncomputable def paisRelationIdeal (n m : ℕ) : Ideal PaisPolynomial :=\n  Ideal.span {paisRelation n m}\n\n/-- The full real coordinate quotient. -/\nabbrev PaisCoordinateAlgebra (n m : ℕ) := PaisPolynomial ⧸ paisRelationIdeal n m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The canonical bracket is (23).",
+      "id": "canonical-generator-table",
+      "lean_fragment": "  MvPolynomial.C Ω * (-y * pair 0 2 + x * pair 0 3) +\n    MvPolynomial.C (s * Ω) * (y * pair 1 2 - x * pair 1 3) +\n    MvPolynomial.C (Ω / 2) *\n      (MvPolynomial.C (n : ℝ) * u ^ (n - 1) * v ^ m -\n        MvPolynomial.C (s * (m : ℝ)) * u ^ n * v ^ (m - 1)) * pair 2 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The alternative bracket is (26) together with (27).",
+      "id": "alternative-generator-table",
+      "lean_fragment": "  MvPolynomial.C Ω * (-y * pair 0 2 + x * pair 0 3) +\n    MvPolynomial.C (s * Ω) * (y * pair 1 2 - x * pair 1 3) +\n    MvPolynomial.C (Ω / 2) *\n      (MvPolynomial.C (n : ℝ) * u ^ (n - 1) * v ^ m -\n        MvPolynomial.C (s * (m : ℝ)) * u ^ n * v ^ (m - 1)) * pair 2 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equip (A_{n,m}) with the canonical and alternative Poisson brackets whose generator tables are equations (23), (26), and (27) of the paper",
+      "id": "quotient-bracket-descent",
+      "lean_fragment": "noncomputable def paisBracket (n m : ℕ) (Ω s : ℝ)\n    (a b : PaisCoordinateAlgebra n m) : PaisCoordinateAlgebra n m :=\n  Ideal.Quotient.mk (paisRelationIdeal n m)\n    (paisPolynomialBracket n m Ω s (paisRepresentative n m a) (paisRepresentative n m b))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The paper asks the coprime ordered subrange (m>nge1) with (m,n) odd and (Omega>0), which follows by specialization.",
+      "id": "odd-parameter-family",
+      "lean_fragment": "∀ (n m : ℕ) (_hn : Odd n) (_hm : Odd m) (Ω : ℝ), Ω ≠ 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "that transports the alternative bracket to the canonical bracket.",
+      "id": "poisson-nonisomorphism",
+      "lean_fragment": "    ¬ ∃ e : PaisCoordinateAlgebra n m ≃ₐ[ℝ] PaisCoordinateAlgebra n m,\n      paisPreservesBracket e (paisBracket n m Ω (-1)) (paisBracket n m Ω 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b7079a1424f980acf20906d44097085a68bbfae6",
+  "reading": {
+    "en": {
+      "contribution": "The target excludes every bracket-preserving real algebra equivalence on ℝ[u,v,x,y]/(x²+y²−uⁿvᵐ). The parameters range over all odd natural exponents and all nonzero real frequencies, so they include the original coprime ordered positive-frequency range.",
+      "credit": "Ilmar Gahramanov and Gulmammad Mammadov posed the question in arXiv:2611.17457v1, §5.3, after (28) and (29). The pinned TrureTuring result proves the stronger parameter range under the paper bracket conventions.",
+      "motivation": "Two Hamiltonian descriptions of the Pais–Uhlenbeck oscillator have the same real invariant ring. The odd-resonance question asks whether a change of generators can identify their Poisson brackets.",
+      "statement": "For every odd natural numbers (n,m) and every nonzero real (Omega), let\n[\nA_{n,m}=mathbb{R}[u,v,x,y]/(x^2+y^2-u^n v^m)\n]\nbe the full real coordinate algebra. Equip (A_{n,m}) with the canonical and alternative Poisson brackets whose generator tables are equations (23), (26), and (27) of the paper, with (Omega=nomega_1=momega_2). Prove that there is no real algebra equivalence\n[\ne:A_{n,m}simeq_{mathbb R\text{-alg}}A_{n,m}\n]\nthat transports the alternative bracket to the canonical bracket.",
+      "title": "Gahramanov–Mammadov odd-resonance Pais–Uhlenbeck Poisson nonisomorphism"
+    },
+    "zh": {
+      "contribution": "目标在完整实坐标商 ℝ[u,v,x,y]/(x²+y²−uⁿvᵐ) 上排除任意保持两套括号的实代数等价。任意奇自然指数和非零实频率的范围涵盖论文所设的互素、有序且正频率的情况。",
+      "credit": "Ilmar Gahramanov 与 Gulmammad Mammadov 在 arXiv:2611.17457v1 第 5.3 节式 (28)、(29) 后提出该问题。后续固定版本的 TrureTuring result 按论文的括号约定证明了扩大参数范围的命题。",
+      "motivation": "Pais–Uhlenbeck 振子的两套 Hamilton 描述共享同一个实不变量环。奇共振问题询问能否变换生成元，把环上的两套 Poisson 括号对应起来。",
+      "statement": "对每个奇自然数 (n,m) 和每个非零实数 (Omega)，令\n[\nA_{n,m}=mathbb{R}[u,v,x,y]/(x^2+y^2-u^n v^m)\n]\n为完整的实坐标代数。给 (A_{n,m}) 装备论文式 (23)、(26)、(27) 的 canonical 与 alternative Poisson 括号，其中 (Omega=nomega_1=momega_2)。证明不存在把 alternative 括号传到 canonical 括号的实代数等价\n[\ne:A_{n,m}simeq_{mathbb R\text{-alg}}A_{n,m}。\n]",
+      "title": "Gahramanov–Mammadov 奇共振 Pais–Uhlenbeck Poisson 代数非同构问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-141127-0662-GahramanovMammadovPaisOddPoissonNonisomorphism",
+  "review_scope": {
+    "boundary_cases": "Oddness allows either exponent to equal one. The target also admits equal or noncoprime odd pairs and negative frequencies. At Ω = 0, outside the hypotheses, both operations vanish and the identity preserves them.",
+    "correspondence": {
+      "conclusion": "The target denies existence of a real algebra equivalence satisfying the bracket transport equation for every pair of elements of the full presented algebra.",
+      "correspondence": "Cancel the common negative using e(−z) = −e(z). Invert the equivalence to reverse the bracket transport direction. Specialize the wider parameters to the original range to answer the paper’s question.",
+      "definitions": "Equations (16) and (21) present the full real quotient. The canonical table is (23) on p. 4, and the alternative table is (26) and (27) on p. 5. The frozen formula realizes their global negatives with s = −1 canonical and s = 1 alternative.",
+      "hypotheses": "The paper assumes ω₁ > ω₂ > 0 and coprime m > n ≥ 1 in (13), with both exponents odd in the open case. The frozen target allows any odd n,m : ℕ and any Ω : ℝ with Ω ≠ 0.",
+      "reviewer": "site-review-m60B040FHRgb1kilzIOOiQYeFS_4yNeo_Fn5zOjTE7o",
+      "scope": "The result concerns the abstract polynomial algebra. The physical domain of (30) and the §7 follow-up questions have their own scopes. The stronger parameter statement is credited to the pinned TrureTuring theorem.",
+      "source_statement": "Section 5.3, printed p. 5, after (28) and (29), asks whether the two abstract real Poisson algebras are isomorphic via a nonlinear generator change for odd exponents. Section 7, printed p. 7, repeats the question."
+    },
+    "dependencies": "Mathlib supplies the polynomial, quotient and real algebra constructions and coordinate derivations. Casimir cancellation justifies descent. Linearity and inverse transport identify the frozen and paper directions. The pinned result supplies the later proof.",
+    "domains": "The exponents are natural numbers and the coefficients and frequency are real. The quotient is by the ideal generated by x²+y²−uⁿvᵐ. Real characters may use any values satisfying the relation.",
+    "nonvacuity": "The paper’s 3:1 resonance with Ω = 1 gives admitted parameters. The origin and (1,1,1,0) give distinct real characters. At (1,1,0,1), the contrasting {v,x} values are opposite and nonzero.",
+    "preparer": "site-publication-b7079a1424f980acf20906d44097085a68bbfae6",
+    "reviewer": "site-review-m60B040FHRgb1kilzIOOiQYeFS_4yNeo_Fn5zOjTE7o",
+    "source_sha256": "d78d9f7acc1039e2e90bdca3a01af93f61f3fcee1006d5ace52e2f21f6e80ab0",
+    "target_digest": "cf1500e8fca76b929224958dd0ab401a3a1ceeaf4098bc4fcb07323bbce9153b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ilmar Gahramanov",
+      "Gulmammad Mammadov"
+    ],
+    "locator": "arXiv:2611.17457v1, §5.3 immediately after (28)–(29), printed p. 5; relation and bracket data in (16), (23), (26), (27).",
+    "path": "README.md",
+    "prior_credit": "Gahramanov and Mammadov posed the odd-exponent nonlinear-isomorphism question. The pinned TrureTuring declaration D5/S3/Geometry/Poisson/PaisPoissonNonisomorphism.result proves the stronger statement for all odd natural n,m and all nonzero real Ω. The original coprime ordered positive-frequency range is obtained by specialization.",
+    "revision": "b7079a1424f980acf20906d44097085a68bbfae6",
+    "sha256": "d78d9f7acc1039e2e90bdca3a01af93f61f3fcee1006d5ace52e2f21f6e80ab0"
+  },
+  "source_digest": "d78d9f7acc1039e2e90bdca3a01af93f61f3fcee1006d5ace52e2f21f6e80ab0",
+  "sources": {
+    "README.md": {
+      "sha256": "d78d9f7acc1039e2e90bdca3a01af93f61f3fcee1006d5ace52e2f21f6e80ab0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The polynomial variables `0, 1, 2, 3` represent `u, v, x, y`. -/\nabbrev PaisPolynomial := MvPolynomial (Fin 4) ℝ\n\nnoncomputable def paisRelation (n m : ℕ) : PaisPolynomial :=\n  MvPolynomial.X 2 ^ 2 + MvPolynomial.X 3 ^ 2 -\n    MvPolynomial.X 0 ^ n * MvPolynomial.X 1 ^ m\n\nnoncomputable def paisRelationIdeal (n m : ℕ) : Ideal PaisPolynomial :=\n  Ideal.span {paisRelation n m}\n\n/-- The full real coordinate quotient. -/\nabbrev PaisCoordinateAlgebra (n m : ℕ) := PaisPolynomial ⧸ paisRelationIdeal n m\n\nnoncomputable def paisPolynomialBracket (n m : ℕ) (Ω s : ℝ)\n    (f g : PaisPolynomial) : PaisPolynomial :=\n  let u : PaisPolynomial := MvPolynomial.X 0\n  let v : PaisPolynomial := MvPolynomial.X 1\n  let x : PaisPolynomial := MvPolynomial.X 2\n  let y : PaisPolynomial := MvPolynomial.X 3\n  let pair (i j : Fin 4) : PaisPolynomial :=\n    MvPolynomial.pderiv i f * MvPolynomial.pderiv j g -\n      MvPolynomial.pderiv j f * MvPolynomial.pderiv i g\n  MvPolynomial.C Ω * (-y * pair 0 2 + x * pair 0 3) +\n    MvPolynomial.C (s * Ω) * (y * pair 1 2 - x * pair 1 3) +\n    MvPolynomial.C (Ω / 2) *\n      (MvPolynomial.C (n : ℝ) * u ^ (n - 1) * v ^ m -\n        MvPolynomial.C (s * (m : ℝ)) * u ^ n * v ^ (m - 1)) * pair 2 3\n\nnoncomputable def paisRepresentative (n m : ℕ) (a : PaisCoordinateAlgebra n m) :\n    PaisPolynomial :=\n  let h : ∃ p, Ideal.Quotient.mk (paisRelationIdeal n m) p = a :=\n    Ideal.Quotient.mk_surjective a\n  Classical.choose h\n\n/-- The polynomial bracket annihilates the defining relation, so it descends\n    to the coordinate quotient. -/\nnoncomputable def paisBracket (n m : ℕ) (Ω s : ℝ)\n    (a b : PaisCoordinateAlgebra n m) : PaisCoordinateAlgebra n m :=\n  Ideal.Quotient.mk (paisRelationIdeal n m)\n    (paisPolynomialBracket n m Ω s (paisRepresentative n m a) (paisRepresentative n m b))\n\ndef paisPreservesBracket {n m : ℕ} (e : PaisCoordinateAlgebra n m ≃ₐ[ℝ] PaisCoordinateAlgebra n m)\n    (source target : PaisCoordinateAlgebra n m → PaisCoordinateAlgebra n m →\n      PaisCoordinateAlgebra n m) : Prop :=\n  ∀ a b, e (source a b) = target (e a) (e b)\n\n/-- Odd-resonance nonisomorphism for the two relative signs of the generator table. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n m : ℕ) (_hn : Odd n) (_hm : Odd m) (Ω : ℝ), Ω ≠ 0 →\n    ¬ ∃ e : PaisCoordinateAlgebra n m ≃ₐ[ℝ] PaisCoordinateAlgebra n m,\n      paisPreservesBracket e (paisBracket n m Ω (-1)) (paisBracket n m Ω 1)\n",
+    "state": "preparing",
+    "target_digest": "cf1500e8fca76b929224958dd0ab401a3a1ceeaf4098bc4fcb07323bbce9153b"
+  },
+  "target_id": "proposition"
+}
