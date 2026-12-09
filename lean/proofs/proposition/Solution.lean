@@ -1,5 +1,5 @@
 -- trureturing-ref: 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5
--- D5/S3/Geometry/Poisson/PaisPoissonNonisomorphism.lean#D5.S3.Geometry.Poisson.PaisPoissonNonisomorphism.result
+-- Upstream declaration PaisPoissonNonisomorphism.result.
 import Target
 import D5.S3.Geometry.Poisson.PaisPoissonNonisomorphism
 
