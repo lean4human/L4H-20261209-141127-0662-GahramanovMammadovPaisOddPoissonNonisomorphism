@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-141127-0662-GahramanovMammadovPaisOddPoissonNonisomorphism",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every odd natural numbers (n,m) and every nonzero real (Omega), let\n[\nA_{n,m}=mathbb{R}[u,v,x,y]/(x^2+y^2-u^n v^m)\n]\nbe the full real coordinate algebra. Equip (A_{n,m}) with the canonical and alternative Poisson brackets whose generator tables are equations (23), (26), and (27) of the paper, with (Omega=nomega_1=momega_2). Prove that there is no real algebra equivalence\n[\ne:A_{n,m}simeq_{mathbb R\text{-alg}}A_{n,m}\n]\nthat transports the alternative bracket to the canonical bracket.",
+          "title": "Gahramanov–Mammadov odd-resonance Pais–Uhlenbeck Poisson nonisomorphism",
+          "value": "The question separates the invariant ring from the Poisson structure on fixed generators. The theorem rules out every real algebra change of generators preserving the two signed brackets in the full coordinate quotient."
+        },
+        "zh": {
+          "statement": "对每个奇自然数 (n,m) 和每个非零实数 (Omega)，令\n[\nA_{n,m}=mathbb{R}[u,v,x,y]/(x^2+y^2-u^n v^m)\n]\n为完整的实坐标代数。给 (A_{n,m}) 装备论文式 (23)、(26)、(27) 的 canonical 与 alternative Poisson 括号，其中 (Omega=nomega_1=momega_2)。证明不存在把 alternative 括号传到 canonical 括号的实代数等价\n[\ne:A_{n,m}simeq_{mathbb R\text{-alg}}A_{n,m}。\n]",
+          "title": "Gahramanov–Mammadov 奇共振 Pais–Uhlenbeck Poisson 代数非同构问题",
+          "value": "该问题区分不变量环与固定生成元上的 Poisson 结构。定理在完整坐标关系商中排除了所有保持两组带符号括号的实代数生成元变换。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ilmar Gahramanov",
+          "Gulmammad Mammadov"
+        ],
+        "locator": "arXiv:2611.17457v1, §5.3 immediately after (28)–(29), printed p. 5; relation and bracket data in (16), (23), (26), (27).",
+        "path": "README.md",
+        "prior_credit": "Gahramanov and Mammadov posed the odd-exponent nonlinear-isomorphism question. The pinned TrureTuring declaration D5/S3/Geometry/Poisson/PaisPoissonNonisomorphism.result proves the stronger statement for all odd natural n,m and all nonzero real Ω. The original coprime ordered positive-frequency range is obtained by specialization.",
+        "revision": "b7079a1424f980acf20906d44097085a68bbfae6",
+        "sha256": "d78d9f7acc1039e2e90bdca3a01af93f61f3fcee1006d5ace52e2f21f6e80ab0"
+      },
+      "state": "preparing",
+      "target_digest": "cf1500e8fca76b929224958dd0ab401a3a1ceeaf4098bc4fcb07323bbce9153b"
+    }
+  }
 }
